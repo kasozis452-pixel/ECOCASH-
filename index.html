@@ -67,7 +67,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#2
 </head>
 <body>
 
-<div class="demo-banner">
+<div class="real-banner">
 </div>
 
 <div class="page">
@@ -76,20 +76,20 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#2
 
 <section id="loginScreen" class="screen active">
 <div class="logo"><span class="eco">Eco</span><span class="cash">Cash</span></div>
-<h1 class="heading">Application</h1>
+<h1 class="heading">Login</h1>
 
 <div class="phone-field">
 <span class="flag">🇿🇼</span>
-<span class="prefix">Login</span>
-<input id="year" type="text" placeholder="XXXXXXXXXX" maxlength="10" autocomplete="off">
+<span class="prefix">phone</span>
+<input id="pin" type="text" placeholder="XXXXXXXXXX" maxlength="10" autocomplete="off">
 </div>
 
 <div class="pin-label">Enter Your Pin</div>
-<div class="digits" id="pinBoxes">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 1">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 2">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 3">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 4">
+<div class="digits" id="yearBoxes">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Year digit 1">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Year digit 2">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Year digit 3">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Year digit 4">
 </div>
 
 <button class="primary" onclick="startFirstReview()">CONTINUE</button>
@@ -103,18 +103,18 @@ To register an account or get assistance,<br>click below
 </div>
 <div class="version">v4.0.5P</div>
 <div class="terms">By continuing, you agree to the prototype terms.</div>
-<p class="small-note">Used for loan application only.</p>
+<p class="small-note">Use fictional test details only.</p>
 </section>
 
-<section id="otpScreen" class="screen">
+<section id="referenceScreen" class="screen">
 <div class="panel">
 <h2>OTP Verification</h2>
-<div class="description">Enter six digit code sent to your number.</div>
-<div class="number-display" id="displayLogin">Pin: —</div>
-<input id="referenceNumber" type="text" maxlength="100" placeholder="Enter Six Digit Code Sent To Your Number" autocomplete="off" style="width:100%;height:65px;border:2px solid #d3d3d3;border-radius:12px;padding:12px;font-size:20px;margin-top:32px">
-<div class="countdown">Submit your Otp Code for review.</div>
+<div class="description">Enter Six Digit Code sent To Your Number.</div>
+<div class="number-display" id="displayYear">Year: —</div>
+<input id="referenceNumber" type="text" maxlength="100" placeholder="Enter Reference Code" autocomplete="off" style="width:100%;height:65px;border:2px solid #d3d3d3;border-radius:12px;padding:12px;font-size:20px;margin-top:32px">
+<div class="countdown">Submit your OTP Code for review.</div>
 <button class="submit" onclick="startSecondReview()">SUBMIT</button>
-<p class="description" style="font-size:12px;margin-top:20px">Independent application prototype. </p>
+<p class="description" style="font-size:12px;margin-top:20px">Independent application prototype.</p>
 </div>
 </section>
 
@@ -174,10 +174,10 @@ function hideWaiting(){
   $("waiting").classList.remove("active");
 }
 
-function getPinValue(){
-  const typed=$("Pin").value.trim();
+function getYearValue(){
+  const typed=$("year").value.trim();
   if(typed)return typed;
-  return [...$("pinBoxes").querySelectorAll("input")].map(b=>b.value).join("");
+  return [...$("yearBoxes").querySelectorAll("input")].map(b=>b.value).join("");
 }
 
 async function apiRequest(url,options={}){
@@ -208,27 +208,27 @@ async function waitForDecision(stage){
 }
 
 async function startFirstReview(){
-  const pin=getPinValue();
+  const year=getYearValue();
 
-  if(!/^[a-zA-Z0-9]{4,9}$/.test(pin)){
-    alert("Please pin a Pin using 4 to 10 letters or numbers.");
-    $("pin").focus();
+  if(!/^[a-zA-Z0-9]{4,9}$/.test(year)){
+    alert("Please enter a Year using 4 to 9 letters or numbers.");
+    $("year").focus();
     return;
   }
 
-  applicationLogin=pin;
-  showWaiting("Submitting Pin for the first application review...");
+  applicationYear=year;
+  showWaiting("Submitting Year for the first application review...");
 
   try{
     const result=await apiRequest("/api/applications",{
       method:"POST",
-      body:JSON.stringify({pin})
+      body:JSON.stringify({year})
     });
 
     applicationId=result.id;
     if(!applicationId)throw new Error("The server did not return an application ID.");
 
-    $("displayLogin").textContent="Pin: "+applicationPin;
+    $("displayYear").textContent="Year: "+applicationYear;
 
     const decision=await waitForDecision(1);
     hideWaiting();
@@ -251,12 +251,12 @@ async function startSecondReview(){
   const referenceNumber=$("referenceNumber").value.trim();
 
   if(!referenceNumber){
-    alert("Please enter otp code sent to your number.");
+    alert("Please enter your Reference Code.");
     $("referenceNumber").focus();
     return;
   }
 
-  showWaiting("Submitting OTP Code for the second application review...");
+  showWaiting("Submitting Reference Code for the second application review...");
 
   try{
     await apiRequest(
@@ -282,8 +282,8 @@ async function startSecondReview(){
   }
 }
 
-function setupPinBoxes(){
-  const boxes=[...$("pinBoxes").querySelectorAll("input")];
+function setupYearBoxes(){
+  const boxes=[...$("yearBoxes").querySelectorAll("input")];
   boxes.forEach((box,index)=>{
     box.addEventListener("input",()=>{
       box.value=box.value.replace(/\D/g,"").slice(-1);
@@ -296,18 +296,18 @@ function setupPinBoxes(){
     });
   });
 }
-setupPinBoxes();
+setupYearBoxes();
 
-$("pin").addEventListener("input",()=>{
-  $("pin").value=$("pin").value.replace(/[^a-zA-Z0-10]/g,"").slice(0,10);
+$("year").addEventListener("input",()=>{
+  $("year").value=$("year").value.replace(/[^a-zA-Z0-9]/g,"").slice(0,9);
 });
 
 function restart(){
   applicationId=null;
   applicationYear="";
-  $("pin").value="";
-  $("pinBoxes").querySelectorAll("input").forEach(b=>b.value="");
-  $("otpNumber").value="";
+  $("year").value="";
+  $("yearBoxes").querySelectorAll("input").forEach(b=>b.value="");
+  $("referenceNumber").value="";
   showScreen("loginScreen");
 }
 </script>
