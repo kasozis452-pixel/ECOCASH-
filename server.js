@@ -221,9 +221,9 @@ async function startTelegramPolling() {
 // FIRST STAGE: Submit Pin for Telegram review.
 app.post("/api/applications", async (req, res) => {
   try {
-    const year = String(req.body.year || "").trim();
+    const pin = String(req.body.pin || "").trim();
 
-    if (!year || pin.length > 30) {
+    if (!pin || pin.length > 30) {
       return res.status(400).json({
         success: false,
         message: "You enterd incorrect pin."
