@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoCash-Inspired Application Prototype</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#222}
+.demo-banner{background:#fff4d6;color:#654b00;text-align:center;padding:7px 5px;font-size:10px;font-weight:bold;letter-spacing:.3px}
+.page{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(150deg,#54c5eb,#0870c9 70%)}
+.white-curve{position:absolute;top:0;left:-10%;width:120%;height:60%;background:#fff;border-radius:0 0 50% 50% / 0 0 13% 13%}
+.content{position:relative;z-index:2;width:100%;max-width:520px;margin:auto;padding:28px 22px 35px}
+.logo{text-align:center;font-size:43px;font-weight:700;margin:35px 0 65px;letter-spacing:-2px}
+.logo .eco{color:#079bd1}.logo .cash{color:#d65b82}
+.heading{text-align:center;color:#27869b;font-size:28px;margin:0 0 48px}
+.phone-field{height:68px;border:2px solid #16b4ca;border-radius:14px;display:flex;align-items:center;padding:0 14px;gap:12px;background:#fff;box-shadow:0 1px 5px #00000010}
+.flag{font-size:27px}.prefix{font-size:19px;color:#72a99d;white-space:nowrap}
+.phone-field input{border:0;outline:0;min-width:0;width:100%;font-size:18px;color:#333;background:transparent}
+.pin-label{text-align:center;color:#6ca89c;font-size:21px;margin:26px 0 25px}
+.digits{display:flex;justify-content:center;gap:12px}
+.digits input{width:60px;height:76px;border:2px solid #08a6c5;border-radius:13px;text-align:center;font-size:26px;outline:none;background:white}
+.digits input:focus{border-color:#006ab4;box-shadow:0 0 0 3px #0aa9c522}
+.primary{width:100%;min-height:65px;border:0;border-radius:14px;background:#fff;color:#075da5;font-size:22px;font-weight:bold;margin-top:32px;cursor:pointer;box-shadow:0 4px 12px #00000015}
+.primary:active{transform:scale(.99)}
+.register-text{text-align:center;color:white;font-size:17px;line-height:1.5;margin-top:135px}
+.action-row{display:flex;gap:15px;margin-top:30px}
+.action{flex:1;min-height:105px;border:0;border-radius:15px;background:#fff;color:#63958c;font-size:15px}
+.action span{display:block;font-size:27px;color:#0798bc;margin-bottom:12px}
+.version{text-align:center;color:#b7f4ed;margin-top:75px;font-size:18px}
+.terms{text-align:center;color:#b7f4ed;margin-top:35px;font-size:13px}
+.panel{background:#fff;border-radius:22px;padding:34px 24px;box-shadow:0 7px 25px #00000015;margin:45px auto 25px}
+.panel h2{font-size:27px;margin:0 0 28px}
+.description{color:#707070;font-size:17px;line-height:1.5}
+.number-display{font-weight:bold;color:#222;font-size:21px;margin-top:10px}
+.otp-digits{gap:7px;margin-top:32px}
+.otp-digits input{width:calc((100% - 35px)/6);height:65px;border:2px solid #d3d3d3;border-radius:12px;font-size:23px}
+.countdown{text-align:center;color:#666;font-size:16px;margin:35px 0 5px}
+.submit{width:100%;height:65px;border:0;border-radius:14px;margin-top:35px;background:#0870c9;color:#fff;font-size:21px;font-weight:bold}
+.submit:disabled{background:#d8d8d8;color:#999}
+.footer{text-align:center;color:white;font-size:17px;padding:35px 10px 70px}
+.screen{display:none}.screen.active{display:block}
+.wait-overlay{position:fixed;inset:0;z-index:10;background:#0007;display:none;align-items:center;justify-content:center;padding:20px}
+.wait-overlay.active{display:flex}
+.wait-card{background:white;width:100%;max-width:520px;min-height:420px;border-radius:23px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 20px}
+.spinner{width:145px;height:145px;border:18px solid #7889d9;border-radius:50%;position:relative;margin-bottom:55px}
+.spinner:after{content:"";position:absolute;inset:7px;border:6px solid transparent;border-top-color:white;border-bottom-color:white;border-radius:50%;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wait-card h2{color:#7182ce;font-size:30px;margin:0 0 18px}
+.wait-card p{font-size:18px;color:#666;margin:0}
+.result-card{background:white;border-radius:25px;margin:35px auto;padding:32px 23px;text-align:center}
+.success-icon{width:125px;height:125px;border-radius:50%;background:#56b96c;color:white;font-size:80px;display:flex;justify-content:center;align-items:center;margin:0 auto 40px}
+.result-card h2{font-size:28px;margin:15px 0}
+.result-card p{font-size:18px;color:#777;line-height:1.5}
+.amount{background:linear-gradient(110deg,#637fe3,#8146a6);color:white;border-radius:25px;padding:14px 8px;margin:40px 0 30px}
+.amount small{display:block;font-size:18px;font-weight:bold;letter-spacing:1px}
+.amount strong{display:block;font-size:44px;margin-top:12px}
+.compliance{border:3px solid #f3d36a;border-radius:24px;background:#fff9e7;padding:25px 22px;text-align:left}
+.compliance h3{color:#e87916;font-size:20px;margin:0 0 28px}
+.compliance p{font-size:17px;line-height:1.8;color:#666}
+.rejected{background:#fff;border-radius:22px;padding:35px 20px;text-align:center;margin-top:45px}
+.rejected h2{color:#bd3434}
+.small-note{font-size:11px;color:#fff;text-align:center;margin:20px 0 0}
+@media(max-width:380px){
+.content{padding-left:15px;padding-right:15px}
+.digits{gap:8px}.digits input{width:54px;height:68px}
+.logo{font-size:38px}.panel{padding:27px 16px}
+}
+</style>
+</head>
+
+<body>
+<div class="demo-banner">
+INDEPENDENT APPLICATION PROTOTYPE — NOT AN OFFICIAL ECOCASH SERVICE
+</div>
+
+<div class="page">
+<div class="white-curve"></div>
+<div class="content">
+
+<section id="loginScreen" class="screen active">
+<div class="logo"><span class="eco">Eco</span><span class="cash">Cash</span></div>
+<h1 class="heading">Login</h1>
+
+<div class="phone-field">
+<span class="flag">🇿🇼</span>
+<span class="prefix">+263</span>
+<input id="phone" type="tel" placeholder="XXXXXX" maxlength="12" autocomplete="off">
+</div>
+
+<div class="pin-label">Enter your PIN</div>
+<div class="digits" id="pinBoxes">
+<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 1">
+<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 2">
+<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 3">
+<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 4">
+</div>
+
+<button class="primary" onclick="startFirstReview()">CONTINUE</button>
+
+<div class="register-text">
+To register an account or get assistance,<br>click below
+</div>
+<div class="action-row">
+<button class="action" onclick="alert('Registration is not available in this prototype.')"><span>♟</span>Register</button>
+<button class="action" onclick="alert('Support is not available in this prototype.')"><span>ⓘ</span>Help &amp; Support</button>
+</div>
+<div class="version">v4.0.5P</div>
+<div class="terms">By continuing, you agree to the demonstration terms.</div>
+<p class="small-note">Use fictional test details only.</p>
+</section>
+
+<section id="otpScreen" class="screen">
+<div class="panel">
+<h2>OTP Verification</h2>
+<div class="description">Enter a fictional test code for this demonstration.</div>
+<div class="number-display" id="displayNumber">+263 •••••••••</div>
+
+<div class="digits otp-digits" id="otpBoxes">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 1">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 2">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 3">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 4">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 5">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 6">
+</div>
+
+<div class="countdown" id="countdown">Resend code in 90 seconds</div>
+<button class="submit" id="otpSubmit" onclick="startSecondReview()" disabled>SUBMIT</button>
+<p class="description" style="font-size:12px;margin-top:20px">Demonstration only. No real SMS code is requested or verified.</p>
+</div>
+</section>
+
+<section id="approvedScreen" class="screen">
+<div class="result-card">
+<div class="success-icon">✓</div>
+<h2>🎉 Congratulations!</h2>
+<p>Your demonstration application has been <b>approved!</b></p>
+<div class="amount">
+<small>APPROVED AMOUNT</small>
+<strong id="approvedAmount">$5,000</strong>
+</div>
+<div class="compliance">
+<h3>⚠️ COMPLIANCE NOTICE</h3>
+<p>Security deposit requirement: <b>0% of the requested amount.</b> No security deposit is required in this demonstration.</p>
+</div>
+</div>
+</section>
+
+<section id="rejectedScreen" class="screen">
+<div class="rejected">
+<div style="font-size:65px">✕</div>
+<h2>Application not approved</h2>
+<p class="description" id="rejectionMessage">The application was not approved during this demonstration review.</p>
+<button class="primary" onclick="restart()">START AGAIN</button>
+</div>
+</section>
+
+</div>
+<div class="footer">© 2026 Independent Demonstration</div>
+</div>
+
+<div class="wait-overlay" id="waiting">
+<div class="wait-card">
+<div class="spinner"></div>
+<h2>Please wait...</h2>
+<p>This usually takes a few seconds</p>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function showScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+$(id).classList.add("active");
+}
+
+function setupDigitBoxes(containerId){
+const boxes=[...$(containerId).querySelectorAll("input")];
+
+boxes.forEach((box,index)=>{
+box.addEventListener("input",()=>{
+box.value=box.value.replace(/\D/g,"").slice(-1);
+if(box.value&&boxes[index+1])boxes[index+1].focus();
+if(containerId==="otpBoxes"){
+$("otpSubmit").disabled=!boxes.every(b=>b.value.length===1);
+}
+});
+
+box.addEventListener("keydown",event=>{
+if(event.key==="Backspace"&&!box.value&&boxes[index-1])boxes[index-1].focus();
+if(event.key==="ArrowLeft"&&boxes[index-1])boxes[index-1].focus();
+if(event.key==="ArrowRight"&&boxes[index+1])boxes[index+1].focus();
+});
+
+box.addEventListener("paste",event=>{
+event.preventDefault();
+const pasted=(event.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"");
+pasted.split("").slice(0,boxes.length).forEach((digit,i)=>{boxes[i].value=digit});
+const next=boxes.findIndex(b=>!b.value);
+boxes[Math.max(0,next===-1?boxes.length-1:next)].focus();
+if(containerId==="otpBoxes"){
+$("otpSubmit").disabled=!boxes.every(b=>b.value.length===1);
+}
+});
+});
+}
+
+setupDigitBoxes("pinBoxes");
+setupDigitBoxes("otpBoxes");
+
+function clearBoxes(containerId){
+$(containerId).querySelectorAll("input").forEach(b=>b.value="");
+}
+
+function showWaiting(){$("waiting").classList.add("active")}
+function hideWaiting(){$("waiting").classList.remove("active")}
+
+function startFirstReview(){
+const phone=$("phone").value.trim();
+const pin=[...$("pinBoxes").querySelectorAll("input")];
+
+if(!phone){alert("Enter a number.");$("phone").focus();return}
+if(!pin.every(b=>b.value)){alert("Complete all four test PIN boxes.");pin.find(b=>!b.value).focus();return}
+
+clearBoxes("pinBoxes");
+$("displayNumber").textContent="+263 "+phone;
+showWaiting();
+
+setTimeout(()=>{
+hideWaiting();
+showScreen("otpScreen");
+startCountdown();
+$("otpBoxes").querySelector("input").focus();
+},3500);
+}
+
+let countdownTimer=null;
+let seconds=90;
+
+function startCountdown(){
+clearInterval(countdownTimer);
+seconds=90;
+updateCountdown();
+countdownTimer=setInterval(()=>{
+seconds--;
+updateCountdown();
+if(seconds<=0)clearInterval(countdownTimer);
+},1000);
+}
+
+function updateCountdown(){
+$("countdown").textContent=seconds>0?"Resend code in "+seconds+" seconds":"You can request another test code";
+}
+
+function startSecondReview(){
+const boxes=[...$("otpBoxes").querySelectorAll("input")];
+if(!boxes.every(b=>b.value)){alert("Complete all six test code boxes.");return}
+
+clearBoxes("otpBoxes");
+$("otpSubmit").disabled=true;
+clearInterval(countdownTimer);
+showWaiting();
+
+setTimeout(()=>{
+hideWaiting();
+showScreen("approvedScreen");
+},3500);
+}
+
+function restart(){
+clearInterval(countdownTimer);
+$("phone").value="";
+clearBoxes("pinBoxes");
+clearBoxes("otpBoxes");
+$("otpSubmit").disabled=true;
+$("countdown").textContent="Resend code in 90 seconds";
+showScreen("loginScreen");
+}
+</script>
+</body>
+</html>
