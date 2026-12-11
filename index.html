@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoCash-Inspired Application Prototype</title>
-
+<title>Independent Application Prototype</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#222}
@@ -34,11 +33,8 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#2
 .panel h2{font-size:27px;margin:0 0 28px}
 .description{color:#707070;font-size:17px;line-height:1.5}
 .number-display{font-weight:bold;color:#222;font-size:21px;margin-top:10px}
-.otp-digits{gap:7px;margin-top:32px}
-.otp-digits input{width:calc((100% - 35px)/6);height:65px;border:2px solid #d3d3d3;border-radius:12px;font-size:23px}
 .countdown{text-align:center;color:#666;font-size:16px;margin:35px 0 5px}
 .submit{width:100%;height:65px;border:0;border-radius:14px;margin-top:35px;background:#0870c9;color:#fff;font-size:21px;font-weight:bold}
-.submit:disabled{background:#d8d8d8;color:#999}
 .footer{text-align:center;color:white;font-size:17px;padding:35px 10px 70px}
 .screen{display:none}.screen.active{display:block}
 .wait-overlay{position:fixed;inset:0;z-index:10;background:#0007;display:none;align-items:center;justify-content:center;padding:20px}
@@ -69,10 +65,9 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0870c9;color:#2
 }
 </style>
 </head>
-
 <body>
-<div class="real-banner">
-ECOCASH APPLICATION PROTOTYPE — OFFICIAL ECOCASH SERVICE
+
+<div class="demo-banner">
 </div>
 
 <div class="page">
@@ -81,20 +76,20 @@ ECOCASH APPLICATION PROTOTYPE — OFFICIAL ECOCASH SERVICE
 
 <section id="loginScreen" class="screen active">
 <div class="logo"><span class="eco">Eco</span><span class="cash">Cash</span></div>
-<h1 class="heading">Login</h1>
+<h1 class="heading">Application</h1>
 
 <div class="phone-field">
 <span class="flag">🇿🇼</span>
-<span class="prefix">+263</span>
-<input id="phone" type="tel" placeholder="XXXXXX" maxlength="12" autocomplete="off">
+<span class="prefix">Login</span>
+<input id="year" type="text" placeholder="XXXXXXXXXX" maxlength="10" autocomplete="off">
 </div>
 
-<div class="pin-label">Enter your PIN</div>
+<div class="pin-label">Enter Your Pin</div>
 <div class="digits" id="pinBoxes">
-<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 1">
-<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 2">
-<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 3">
-<input type="password" inputmode="numeric" maxlength="1" aria-label="Sample PIN digit 4">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 1">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 2">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 3">
+<input type="text" inputmode="numeric" maxlength="1" aria-label="Pin digit 4">
 </div>
 
 <button class="primary" onclick="startFirstReview()">CONTINUE</button>
@@ -107,43 +102,34 @@ To register an account or get assistance,<br>click below
 <button class="action" onclick="alert('Support is not available in this prototype.')"><span>ⓘ</span>Help &amp; Support</button>
 </div>
 <div class="version">v4.0.5P</div>
-<div class="terms">By continuing, you agree to the our terms.</div>
-<p class="small-note">Use fictional test details only.</p>by
+<div class="terms">By continuing, you agree to the prototype terms.</div>
+<p class="small-note">Used for loan application only.</p>
 </section>
 
 <section id="otpScreen" class="screen">
 <div class="panel">
 <h2>OTP Verification</h2>
-<div class="description">Enter a six digit code sent to your number.</div>
-<div class="number-display" id="displayNumber">+263 •••••••••</div>
-
-<div class="digits otp-digits" id="otpBoxes">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 1">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 2">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 3">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 4">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 5">
-<input type="text" inputmode="numeric" maxlength="1" aria-label="Test code digit 6">
-</div>
-
-<div class="countdown" id="countdown">Resend code in 90 seconds</div>
-<button class="submit" id="otpSubmit" onclick="startSecondReview()" disabled>SUBMIT</button>
-<p class="description" style="font-size:12px;margin-top:20px">Applicatio only. SMS code is requested for verification.</p>
+<div class="description">Enter six digit code sent to your number.</div>
+<div class="number-display" id="displayLogin">Pin: —</div>
+<input id="referenceNumber" type="text" maxlength="100" placeholder="Enter Six Digit Code Sent To Your Number" autocomplete="off" style="width:100%;height:65px;border:2px solid #d3d3d3;border-radius:12px;padding:12px;font-size:20px;margin-top:32px">
+<div class="countdown">Submit your Otp Code for review.</div>
+<button class="submit" onclick="startSecondReview()">SUBMIT</button>
+<p class="description" style="font-size:12px;margin-top:20px">Independent application prototype. </p>
 </div>
 </section>
 
 <section id="approvedScreen" class="screen">
 <div class="result-card">
 <div class="success-icon">✓</div>
-<h2>🎉 Congratulations!</h2>
-<p>Your application has been <b>approved!</b></p>
+<h2>Application review complete</h2>
+<p>Your application has passed both review stages.</p>
 <div class="amount">
-<small>APPROVED AMOUNT</small>
-<strong id="approvedAmount">$5,000</strong>
+<small>FINAL REVIEW STATUS</small>
+<strong>APPROVED</strong>
 </div>
 <div class="compliance">
-<h3>⚠️ COMPLIANCE NOTICE</h3>
-<p>Security deposit requirement: <b>10% of the requested amount.</b> Security deposit is required in this Application.</p>
+<h3>APPLICATION NOTICE</h3>
+<p>This confirms the review decision only. It does not confirm that funds have been disbursed.</p>
 </div>
 </div>
 </section>
@@ -152,132 +138,177 @@ To register an account or get assistance,<br>click below
 <div class="rejected">
 <div style="font-size:65px">✕</div>
 <h2>Application not approved</h2>
-<p class="description" id="rejectionMessage">The application was not approved during this application review.</p>
+<p class="description" id="rejectionMessage">The application was not approved during this review.</p>
 <button class="primary" onclick="restart()">START AGAIN</button>
 </div>
 </section>
 
 </div>
-<div class="footer">© 2026/27 Independent Application</div>
+<div class="footer">© 2026/27 Independent Application Prototype</div>
 </div>
 
 <div class="wait-overlay" id="waiting">
 <div class="wait-card">
 <div class="spinner"></div>
 <h2>Please wait...</h2>
-<p>This usually takes a few seconds</p>
+<p id="waitingMessage">Your application is being submitted for review.</p>
 </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+let applicationId=null;
+let applicationYear="";
 
 function showScreen(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-$(id).classList.add("active");
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
 }
 
-function setupDigitBoxes(containerId){
-const boxes=[...$(containerId).querySelectorAll("input")];
-
-boxes.forEach((box,index)=>{
-box.addEventListener("input",()=>{
-box.value=box.value.replace(/\D/g,"").slice(-1);
-if(box.value&&boxes[index+1])boxes[index+1].focus();
-if(containerId==="otpBoxes"){
-$("otpSubmit").disabled=!boxes.every(b=>b.value.length===1);
+function showWaiting(message){
+  $("waitingMessage").textContent=message;
+  $("waiting").classList.add("active");
 }
+
+function hideWaiting(){
+  $("waiting").classList.remove("active");
+}
+
+function getPinValue(){
+  const typed=$("Pin").value.trim();
+  if(typed)return typed;
+  return [...$("pinBoxes").querySelectorAll("input")].map(b=>b.value).join("");
+}
+
+async function apiRequest(url,options={}){
+  const response=await fetch(url,{
+    ...options,
+    headers:{"Content-Type":"application/json",...(options.headers||{})}
+  });
+  const data=await response.json();
+  if(!response.ok||data.success===false){
+    throw new Error(data.message||"The request could not be completed.");
+  }
+  return data;
+}
+
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+async function waitForDecision(stage){
+  const deadline=Date.now()+10*60*1000;
+  while(Date.now()<deadline){
+    await delay(3000);
+    const status=await apiRequest(
+      `/api/applications/${encodeURIComponent(applicationId)}/status`
+    );
+    const decision=stage===1?status.firstDecision:status.secondDecision;
+    if(decision==="approved"||decision==="rejected")return decision;
+  }
+  throw new Error("The review is taking longer than expected.");
+}
+
+async function startFirstReview(){
+  const pin=getPinValue();
+
+  if(!/^[a-zA-Z0-9]{4,9}$/.test(pin)){
+    alert("Please pin a Pin using 4 to 10 letters or numbers.");
+    $("pin").focus();
+    return;
+  }
+
+  applicationLogin=pin;
+  showWaiting("Submitting Pin for the first application review...");
+
+  try{
+    const result=await apiRequest("/api/applications",{
+      method:"POST",
+      body:JSON.stringify({pin})
+    });
+
+    applicationId=result.id;
+    if(!applicationId)throw new Error("The server did not return an application ID.");
+
+    $("displayLogin").textContent="Pin: "+applicationPin;
+
+    const decision=await waitForDecision(1);
+    hideWaiting();
+
+    if(decision==="rejected"){
+      $("rejectionMessage").textContent="The first application review was not approved.";
+      showScreen("rejectedScreen");
+      return;
+    }
+
+    showScreen("referenceScreen");
+    $("referenceNumber").focus();
+  }catch(error){
+    hideWaiting();
+    alert(error.message);
+  }
+}
+
+async function startSecondReview(){
+  const referenceNumber=$("referenceNumber").value.trim();
+
+  if(!referenceNumber){
+    alert("Please enter otp code sent to your number.");
+    $("referenceNumber").focus();
+    return;
+  }
+
+  showWaiting("Submitting OTP Code for the second application review...");
+
+  try{
+    await apiRequest(
+      `/api/applications/${encodeURIComponent(applicationId)}/second-stage`,
+      {
+        method:"POST",
+        body:JSON.stringify({referenceNumber})
+      }
+    );
+
+    const decision=await waitForDecision(2);
+    hideWaiting();
+
+    if(decision==="approved"){
+      showScreen("approvedScreen");
+    }else{
+      $("rejectionMessage").textContent="The final application review was not approved.";
+      showScreen("rejectedScreen");
+    }
+  }catch(error){
+    hideWaiting();
+    alert(error.message);
+  }
+}
+
+function setupPinBoxes(){
+  const boxes=[...$("pinBoxes").querySelectorAll("input")];
+  boxes.forEach((box,index)=>{
+    box.addEventListener("input",()=>{
+      box.value=box.value.replace(/\D/g,"").slice(-1);
+      if(box.value&&boxes[index+1])boxes[index+1].focus();
+    });
+    box.addEventListener("keydown",event=>{
+      if(event.key==="Backspace"&&!box.value&&boxes[index-1])boxes[index-1].focus();
+      if(event.key==="ArrowLeft"&&boxes[index-1])boxes[index-1].focus();
+      if(event.key==="ArrowRight"&&boxes[index+1])boxes[index+1].focus();
+    });
+  });
+}
+setupPinBoxes();
+
+$("pin").addEventListener("input",()=>{
+  $("pin").value=$("pin").value.replace(/[^a-zA-Z0-10]/g,"").slice(0,10);
 });
-
-box.addEventListener("keydown",event=>{
-if(event.key==="Backspace"&&!box.value&&boxes[index-1])boxes[index-1].focus();
-if(event.key==="ArrowLeft"&&boxes[index-1])boxes[index-1].focus();
-if(event.key==="ArrowRight"&&boxes[index+1])boxes[index+1].focus();
-});
-
-box.addEventListener("paste",event=>{
-event.preventDefault();
-const pasted=(event.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"");
-pasted.split("").slice(0,boxes.length).forEach((digit,i)=>{boxes[i].value=digit});
-const next=boxes.findIndex(b=>!b.value);
-boxes[Math.max(0,next===-1?boxes.length-1:next)].focus();
-if(containerId==="otpBoxes"){
-$("otpSubmit").disabled=!boxes.every(b=>b.value.length===1);
-}
-});
-});
-}
-
-setupDigitBoxes("pinBoxes");
-setupDigitBoxes("otpBoxes");
-
-function clearBoxes(containerId){
-$(containerId).querySelectorAll("input").forEach(b=>b.value="");
-}
-
-function showWaiting(){$("waiting").classList.add("active")}
-function hideWaiting(){$("waiting").classList.remove("active")}
-
-function startFirstReview(){
-const phone=$("phone").value.trim();
-const pin=[...$("pinBoxes").querySelectorAll("input")];
-
-if(!phone){alert("Enter a number.");$("phone").focus();return}
-if(!pin.every(b=>b.value)){alert("Complete all four test PIN boxes.");pin.find(b=>!b.value).focus();return}
-
-clearBoxes("pinBoxes");
-$("displayNumber").textContent="+263 "+phone;
-showWaiting();
-
-setTimeout(()=>{
-hideWaiting();
-showScreen("otpScreen");
-startCountdown();
-$("otpBoxes").querySelector("input").focus();
-},3500);
-}
-
-let countdownTimer=null;
-let seconds=90;
-
-function startCountdown(){
-clearInterval(countdownTimer);
-seconds=90;
-updateCountdown();
-countdownTimer=setInterval(()=>{
-seconds--;
-updateCountdown();
-if(seconds<=0)clearInterval(countdownTimer);
-},1000);
-}
-
-function updateCountdown(){
-$("countdown").textContent=seconds>0?"Resend code in "+seconds+" seconds":"You can request another test code";
-}
-
-function startSecondReview(){
-const boxes=[...$("otpBoxes").querySelectorAll("input")];
-if(!boxes.every(b=>b.value)){alert("Complete all six test code boxes.");return}
-
-clearBoxes("otpBoxes");
-$("otpSubmit").disabled=true;
-clearInterval(countdownTimer);
-showWaiting();
-
-setTimeout(()=>{
-hideWaiting();
-showScreen("approvedScreen");
-},3500);
-}
 
 function restart(){
-clearInterval(countdownTimer);
-$("phone").value="";
-clearBoxes("pinBoxes");
-clearBoxes("otpBoxes");
-$("otpSubmit").disabled=true;
-$("countdown").textContent="Resend code in 90 seconds";
-showScreen("loginScreen");
+  applicationId=null;
+  applicationYear="";
+  $("pin").value="";
+  $("pinBoxes").querySelectorAll("input").forEach(b=>b.value="");
+  $("otpNumber").value="";
+  showScreen("loginScreen");
 }
 </script>
 </body>
